@@ -1,10 +1,6 @@
 const getSumBtn = document.createElement("button");
 getSumBtn.append("Get Total Price");
 document.body.appendChild(getSumBtn);
-const table = document.querySelector("table");
-const rowHTML = `<tr><td colspan="2" id="ans">0</td></tr>`;
-table.innerHTML += rowHTML;
-  
 
 const getSum = () => {
   const priceElements = document.querySelectorAll(".price");
@@ -16,8 +12,21 @@ const getSum = () => {
       total += value;
     }
   });
- document.getElementById('ans').textContent = total
-  
+
+  const table = document.querySelector("table");
+  let ans = document.getElementById("ans");
+
+  if (!ans) {
+    const row = document.createElement("tr");
+    ans = document.createElement("td");
+    ans.id = "ans";
+    ans.colSpan = 2;
+
+    row.appendChild(ans);
+    table.appendChild(row);
+  }
+
+  ans.textContent = total;
 };
 
 getSumBtn.addEventListener("click", getSum);
